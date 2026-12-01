@@ -813,6 +813,38 @@
       font-family: 'Cinzel', serif;
     }
 
+    /* 静的Web表示：全A4ページを縦方向に連続表示 */
+    .document {
+      display: block !important;
+      position: relative !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      overflow: visible !important;
+    }
+
+    .document .pages {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      padding: 24px 0 !important;
+      overflow: visible !important;
+    }
+
+    .document .pages > section {
+      display: flex !important;
+      position: relative !important;
+      width: 794px !important;
+      height: 1123px !important;
+      margin: 0 auto 24px auto !important;
+      transform: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      overflow: hidden !important;
+      flex-direction: column !important;
+    }
+
     /* ==========================================================================
        スマートフォン・小画面での閲覧時レスポンシブ調整（印刷時は影響しない）
        ========================================================================== */
