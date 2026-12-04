@@ -27,10 +27,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare deployment files
+        run: |
+          rm -rf "${{ runner.temp }}/pages-site"
+          mkdir -p "${{ runner.temp }}/pages-site"
+          cp -a public/. "${{ runner.temp }}/pages-site/"
+          find "${{ runner.temp }}/pages-site" -type f -name 'README.md' -delete
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: ${{ runner.temp }}/pages-site
 
       - name: Deploy to GitHub Pages
         id: deployment
