@@ -95,7 +95,7 @@
       const listEl = document.getElementById("list");
       const owner = "marukama2211";
       const repo = "italia-travel-leaflet";
-      const api = `https://api.github.com/repos/${owner}/${repo}/contents/?ref=main`;
+      const api = `https://api.github.com/repos/${owner}/${repo}/contents/public?ref=main`;
 
       try {
         const res = await fetch(api, {
