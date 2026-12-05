@@ -20,11 +20,12 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
-      padding: 32px 16px 64px;
+      padding: 0;
     }
     .wrap {
-      max-width: 720px;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 32px 16px 64px;
     }
     h1 {
       font-size: 1.6rem;
@@ -80,14 +81,43 @@
       border-radius: 8px;
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <div class="wrap">
-    <h1>イタリア家族旅行 2027</h1>
-    <p class="sub">GitHub Pages 上の HTML ファイル一覧（自動取得）</p>
+<body id="top">
+  <a class="site-skip-link" href="#main-content">本文へスキップ</a>
+  <div class="site-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>
+          <span class="site-brand-name">イタリア家族旅行 2027</span>
+          <span class="site-brand-kicker">ITALIA FAMILY TRIP</span>
+        </span>
+      </a>
+      <span class="site-header-note">Venezia ・ Firenze ・ Roma<br>2027.03.01 — 03.10</span>
+    </div>
+  </header>
+  <nav class="site-primary-nav" aria-label="メインナビゲーション">
+    <div class="site-primary-nav-inner">
+      <a class="site-nav-link" href="index.html" aria-current="page">ホーム</a>
+      <a class="site-nav-link" href="guidebook.html">旅のガイド</a>
+      <a class="site-nav-link" href="reservation-guide.html">予約・手配</a>
+      <a class="site-nav-link" href="maps-guide.html">地図・街歩き</a>
+    </div>
+  </nav>
+  <main class="wrap" id="main-content">
+    <h1>旅行ガイド一覧</h1>
+    <p class="sub">旅程・予約・街歩きに役立つガイドをまとめています。</p>
     <p class="status" id="status">読み込み中…</p>
     <ul id="list"></ul>
-  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>イタリア家族旅行 2027 — Buon Viaggio!</span>
+      <a href="#top">ページ上部へ ↑</a>
+    </div>
+  </footer>
 
   <script>
     (async function () {
