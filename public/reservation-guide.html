@@ -38,13 +38,16 @@ html {
 
 body {
   margin: 0;
-  padding: 68px clamp(24px, 10.4vw, 112px) 92px;
+  padding: 0;
 }
 
 .page {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 68px clamp(24px, 10.4vw, 112px) 92px;
 }
 
 .col-full { grid-column: 1 / -1; }
@@ -189,6 +192,16 @@ table {
   font-size: 15px;
 }
 
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.table-responsive table {
+  min-width: 600px;
+}
+
 th {
   font-family: 'Google Sans Code', monospace;
   font-size: 12px;
@@ -264,6 +277,7 @@ figcaption {
 
 .full-band {
   grid-column: 1 / -1;
+  min-width: 0;
   margin: 92px calc(clamp(24px, 10.4vw, 112px) * -1) 0;
   padding: 64px clamp(24px, 10.4vw, 112px);
   background: var(--band-bg);
@@ -342,10 +356,41 @@ ul.clean li {
   .verdict-num { margin-top: 20px; }
   .strip-2, .full-band .band-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 640px) {
+  .full-band {
+    margin: 56px 0 0;
+    padding: 32px 20px;
+    border-radius: 16px;
+  }
+}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-<main class="page">
+<body id="top">
+<a class="site-skip-link" href="#main-content">本文へスキップ</a>
+<div class="site-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html">
+      <span class="site-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>
+        <span class="site-brand-name">イタリア家族旅行 2027</span>
+        <span class="site-brand-kicker">ITALIA FAMILY TRIP</span>
+      </span>
+    </a>
+    <span class="site-header-note">Venezia ・ Firenze ・ Roma<br>2027.03.01 — 03.10</span>
+  </div>
+</header>
+<nav class="site-primary-nav" aria-label="メインナビゲーション">
+  <div class="site-primary-nav-inner">
+    <a class="site-nav-link" href="index.html">ホーム</a>
+    <a class="site-nav-link" href="guidebook.html">旅のガイド</a>
+    <a class="site-nav-link" href="reservation-guide.html" aria-current="page">予約・手配</a>
+    <a class="site-nav-link" href="maps-guide.html">地図・街歩き</a>
+  </div>
+</nav>
+<main class="page" id="main-content">
 
   <header class="col-full">
     <h1>ピサの斜塔は今すぐ、コロッセオは2月6日18時に予約を</h1>
@@ -371,6 +416,7 @@ ul.clean li {
     <h2>全6施設の予約窓口・料金・解禁スケジュール</h2>
     <p class="measure">代理店サイトはキャンセル可などの利点がある反面、公式料金より割高で記名ルールも厳格です。まずは各施設の正規公式サイト（すべて英語表示対応）での手配を基準としてまとめています。</p>
 
+    <div class="table-responsive">
     <table>
       <thead>
         <tr>
@@ -433,6 +479,7 @@ ul.clean li {
         </tr>
       </tbody>
     </table>
+    </div>
 
     <figure>
       <h3>ピサとフィレンツェは今月中に、コロッセオは2月6日18時に手配が集中する</h3>
@@ -486,6 +533,7 @@ ul.clean li {
     <p class="measure">日本からの旅行者にとって最も見落としやすいのが割引条件です。イタリアの国立美術館（ウフィツィ・アカデミア・コロッセオ）で設定されている€2の減額チケットは<strong>EU/EEA加盟国の18〜25歳市民のみ</strong>が対象であり、日本の大学生は通常料金になります。また65歳以上のシニア無料・割引制度も国立施設では廃止済みです。</p>
     <p class="measure">今回の6施設はすべて<strong>記名式（パスポート等と氏名照合）</strong>または<strong>厳格な時間指定</strong>が適用されます。購入時には4名分のローマ字フルネームを手元に用意し、当日は全員分のパスポート（原本）を携帯してください。</p>
 
+    <div class="table-responsive">
     <table>
       <thead>
         <tr>
@@ -512,6 +560,7 @@ ul.clean li {
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
 
   <section class="sec col-full">
@@ -635,5 +684,11 @@ ul.clean li {
   </section>
 
 </main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>イタリア家族旅行 2027 — Buon Viaggio!</span>
+    <a href="#top">ページ上部へ ↑</a>
+  </div>
+</footer>
 </body>
 </html>

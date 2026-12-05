@@ -52,13 +52,13 @@
        操作用フローティングUI（印刷時は自動非表示）
        ========================================================================== */
     .control-bar {
-      position: fixed;
-      top: 16px;
-      right: 16px;
+      position: relative;
       z-index: 9999;
       display: flex;
       gap: 10px;
       align-items: center;
+      width: fit-content;
+      margin: 12px 16px 0 auto;
       background: rgba(255, 255, 255, 0.95);
       padding: 8px 14px;
       border-radius: 999px;
@@ -922,11 +922,34 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body id="top">
+  <a class="site-skip-link" href="#main-content">本文へスキップ</a>
+  <div class="site-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>
+          <span class="site-brand-name">イタリア家族旅行 2027</span>
+          <span class="site-brand-kicker">ITALIA FAMILY TRIP</span>
+        </span>
+      </a>
+      <span class="site-header-note">Venezia ・ Firenze ・ Roma<br>2027.03.01 — 03.10</span>
+    </div>
+  </header>
+  <nav class="site-primary-nav" aria-label="メインナビゲーション">
+    <div class="site-primary-nav-inner">
+      <a class="site-nav-link" href="index.html">ホーム</a>
+      <a class="site-nav-link" href="guidebook.html" aria-current="page">旅のガイド</a>
+      <a class="site-nav-link" href="reservation-guide.html">予約・手配</a>
+      <a class="site-nav-link" href="maps-guide.html">地図・街歩き</a>
+    </div>
+  </nav>
 
   <!-- 右上操作バー -->
-  <div class="control-bar" aria-label="ガイドブック操作メニュー">
+  <div class="control-bar" role="group" aria-label="ガイドブック操作メニュー">
     <button type="button" class="control-btn btn-toc" onclick="toggleToc()">
       <i class="fa-solid fa-list-ul"></i> 日程一覧
     </button>
@@ -958,7 +981,7 @@
   </div>
 
   <!-- 全11セクション：表紙 ＋ 3/1〜3/10 -->
-  <main class="document">
+  <main class="document" id="main-content">
     <div class="pages">
 
       <!-- =====================================================================
@@ -2054,6 +2077,12 @@
 
     </div>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>イタリア家族旅行 2027 — Buon Viaggio!</span>
+      <a href="#top">ページ上部へ ↑</a>
+    </div>
+  </footer>
   <script>
     function toggleToc() {
       const modal = document.getElementById('tocModal');
