@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2027年3月 イタリア家族旅行 ガイドブック（A4縦・印刷用）</title>
+  <title>2027年3月 イタリア家族旅行 ガイドブック</title>
 
   <!-- Google Fonts: 日本語は読みやすいゴシック＆明朝、英字はクラシカルなセリフ体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,16 +35,17 @@
 
     * {
       box-sizing: border-box;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-color: #2B2623;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(198, 156, 70, 0.14) 1px, transparent 0);
+      background-size: 18px 18px;
       font-family: 'Noto Sans JP', sans-serif;
       color: var(--ink-dark);
+      line-height: 1.6;
     }
 
     /* ==========================================================================
@@ -82,15 +83,6 @@
 
     .control-btn:hover {
       transform: translateY(-1px);
-    }
-
-    .btn-print {
-      background: var(--terracotta);
-      color: #fff;
-    }
-
-    .btn-print:hover {
-      background: #B04A25;
     }
 
     .btn-toc {
@@ -166,7 +158,7 @@
     }
 
     /* ==========================================================================
-       Reveal.js カスタマイズ & A4縦向きガイドブック用紙デザイン (794px x 1123px)
+       ガイドブックのWebページレイアウト
        ========================================================================== */
     .document {
       font-family: 'Noto Sans JP', sans-serif;
@@ -175,25 +167,24 @@
 
     .document .pages {
       text-align: left;
-      width: 100vw;
-      overflow-x: hidden;
+      width: 100%;
+      padding: 24px 16px 64px;
     }
 
     .document .pages section {
-      width: 794px;
-      height: 1123px;
-      zoom: calc(100vw / 794px);
+      width: min(100%, 1080px);
+      height: auto;
+      margin: 0 auto 24px;
       padding: 0 !important;
       background-color: var(--bg-paper);
-      /* 紙の質感を表現する微細なドットパターン */
       background-image: radial-gradient(rgba(198, 156, 70, 0.14) 1px, transparent 0);
       background-size: 18px 18px;
       border-radius: 12px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
+      overflow: visible;
       display: flex !important;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     /* イタリア三色旗トップ・ボトムリボン */
@@ -208,16 +199,17 @@
     .italy-ribbon span:nth-child(3) { flex: 1; background: var(--italy-red); }
 
     /* ==========================================================================
-       表紙デザイン (Slide 0: A4縦向き トラベルマガジン風カバー)
+       表紙デザイン
        ========================================================================== */
     .cover-portrait {
       position: relative;
       width: 100%;
-      flex: 1;
+      flex: none;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 36px 40px 32px 40px;
+      justify-content: flex-start;
+      gap: 28px;
+      padding: 36px clamp(20px, 5vw, 56px) 32px;
     }
 
     .cover-top-bar {
@@ -297,9 +289,9 @@
     /* 表紙フォトコラージュ（縦長空間に映える3枚構成） */
     .cover-collage {
       display: grid;
-      grid-template-rows: 260px 185px;
+      grid-template-rows: minmax(260px, 38vw) 200px;
       gap: 14px;
-      margin: 18px 0;
+      margin: 0;
     }
 
     .cover-collage-bottom {
@@ -384,7 +376,7 @@
     }
 
     /* ==========================================================================
-       各日ページ共通レイアウト (Page 1 〜 Page 10: A4縦向きエディトリアル構成)
+       各日ページ共通レイアウト
        ========================================================================== */
     .page-header {
       padding: 18px 28px 14px 28px;
@@ -475,15 +467,15 @@
       font-weight: 700;
     }
 
-    /* メイン縦積みボディ (A4縦向きに最適化) */
+    /* メイン縦積みボディ */
     .page-body-portrait {
-      flex: 1;
+      flex: none;
       padding: 16px 28px 16px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 14px;
-      overflow: hidden;
+      overflow: visible;
     }
 
     /* 上段：2枚並びのポラロイド風フォトバナー */
@@ -491,7 +483,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      height: 235px;
+      height: auto;
       flex-shrink: 0;
     }
 
@@ -503,7 +495,7 @@
       border: 1px solid #E5DDD0;
       display: flex;
       flex-direction: column;
-      height: 100%;
+      height: auto;
       overflow: hidden;
     }
 
@@ -514,7 +506,7 @@
       border-radius: 8px;
       overflow: hidden;
       background: linear-gradient(135deg, #E2D5C3, #C9B79C);
-      min-height: 0;
+      height: clamp(150px, 25vw, 260px);
     }
 
     .polaroid-img-wrap img {
@@ -546,10 +538,10 @@
       padding: 18px 22px;
       border: 1px solid #E6DEC8;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-      flex: 1;
+      flex: none;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     .timeline-section-label {
@@ -817,123 +809,126 @@
       font-family: 'Cinzel', serif;
     }
 
-    /* ==========================================================================
-       A4縦向き印刷設定（通常印刷 Ctrl+P / Cmd+P および ?print-pdf の両方に完全対応）
-       ========================================================================== */
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-
-    @media print {
-      html, body {
-        width: 210mm !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-        overflow: visible !important;
-      }
-
-      /* UIボタン・Revealナビゲーションを完全に隠す */
-      .control-bar,
-      .toc-modal,
-      .document .controls,
-      .document .progress,
-      .document .slide-number,
-      .document .playback,
-      .document .speaker-notes {
-        display: none !important;
-      }
-
-      /* Reveal.jsのスライドコンテナを縦並びの印刷ページに変換 */
-      .document,
+    @media (max-width: 640px) {
       .document .pages {
-        position: static !important;
-        width: 100% !important;
-        height: auto !important;
-        transform: none !important;
-        perspective: none !important;
-        overflow: visible !important;
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
+        padding: 16px 10px 40px;
       }
 
       .document .pages section {
-        position: relative !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        width: 210mm !important;
-        height: 297mm !important; /* A4縦 */
-        max-height: 297mm !important;
-        top: 0 !important;
-        left: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        transform: none !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        page-break-after: always !important;
-        break-after: page !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        overflow: hidden !important;
+        border-radius: 8px;
       }
 
-      .document .pages section:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
+      .cover-portrait {
+        gap: 20px;
+        padding: 24px 18px;
+      }
+
+      .cover-top-bar {
+        gap: 20px;
+      }
+
+      .cover-main-title {
+        font-size: clamp(32px, 9vw, 46px);
+      }
+
+      .cover-year {
+        font-size: clamp(20px, 6vw, 28px);
+      }
+
+      .cover-collage {
+        grid-template-rows: minmax(220px, 60vw) 150px;
+      }
+
+      .page-header {
+        flex-wrap: wrap;
+        padding: 16px 18px 12px;
+      }
+
+      .page-body-portrait {
+        padding: 16px 18px;
+      }
+
+      .photo-strip {
+        gap: 10px;
+      }
+
+      .polaroid-img-wrap {
+        height: 32vw;
+      }
+
+      .timeline-card {
+        padding: 16px;
+      }
+
+      .page-footer {
+        padding: 9px 18px;
+      }
+
+      .ticket-stub {
+        display: none;
       }
     }
-  
-    /* 静的A4ページ印刷 */
-    @media print {
-      .document .pages {
-        display: block !important;
-        position: static !important;
-        width: 210mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
+
+    @media (max-width: 420px) {
+      .cover-top-bar {
+        flex-direction: column;
       }
 
-      .document .pages > section {
-        width: 210mm !important;
-        height: 297mm !important;
-        max-height: 297mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: flex !important;
-        position: relative !important;
-        transform: none !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        overflow: hidden !important;
-        page-break-after: always !important;
-        break-after: page !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+      .postage-stamp {
+        display: none;
       }
 
-      .document .pages > section:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
+      .cover-collage {
+        grid-template-rows: 220px auto;
+      }
+
+      .cover-collage-bottom,
+      .photo-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-collage-bottom {
+        grid-template-rows: 150px 150px;
+      }
+
+      .polaroid-img-wrap {
+        height: 54vw;
+      }
+
+      .timeline-list::before {
+        left: 70px;
+      }
+
+      .timeline-item {
+        gap: 10px;
+      }
+
+      .time-pill {
+        width: 62px;
+        font-size: 13px;
+      }
+
+      .timeline-title {
+        font-size: 15px;
+      }
+
+      .gourmet-box,
+      .memo-card {
+        align-items: flex-start;
+      }
+
+      .memo-card {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 右上操作バー（印刷時は非表示） -->
+  <!-- 右上操作バー -->
   <div class="control-bar" aria-label="ガイドブック操作メニュー">
     <button type="button" class="control-btn btn-toc" onclick="toggleToc()">
       <i class="fa-solid fa-list-ul"></i> 日程一覧
-    </button>
-    <button type="button" class="control-btn btn-print" onclick="window.print()">
-      <i class="fa-solid fa-print"></i> A4縦で印刷 / PDF保存
     </button>
   </div>
 
@@ -962,12 +957,12 @@
     </div>
   </div>
 
-  <!-- A4ページ本体（全11ページ：表紙 ＋ 3/1〜3/10） -->
+  <!-- 全11セクション：表紙 ＋ 3/1〜3/10 -->
   <main class="document">
     <div class="pages">
 
       <!-- =====================================================================
-           SLIDE 0: 表紙 (COVER - A4縦向き)
+           表紙
            ===================================================================== -->
       <section>
         <div class="italy-ribbon"><span></span><span></span><span></span></div>
