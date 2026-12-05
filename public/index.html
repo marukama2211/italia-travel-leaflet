@@ -105,7 +105,7 @@
         const items = await res.json();
 
         const htmls = items
-          .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"))
+          .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html") && f.name.toLowerCase() !== "index.html")
           .sort((a, b) => a.name.localeCompare(b.name));
 
         if (htmls.length === 0) {
@@ -116,8 +116,7 @@
         statusEl.textContent = `${htmls.length} 件の HTML ファイル`;
 
         const labels = {
-          "index.html": "ファイル一覧（このページ）",
-          "guidebook.html": "ガイドブック（A4印刷用リーフレット）",
+          "guidebook.html": "ガイドブック",
           "reservation-guide.html": "要予約・手配ガイド（2027年3月）",
           "maps-guide.html": "Googleマップ＆街歩きガイド"
         };
