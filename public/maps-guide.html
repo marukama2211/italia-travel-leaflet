@@ -211,6 +211,12 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+    }
+
+    .section-title-box {
+      min-width: 0;
+      flex: 1;
     }
 
     .day-badge {
@@ -263,8 +269,9 @@
     /* 2カラム地図グリッド（スマホでは自動で1カラム縦積み） */
     .maps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
       gap: 18px;
+      min-width: 0;
     }
 
     .gmap-card {
@@ -275,6 +282,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
     }
 
     .gmap-title {
@@ -284,6 +292,8 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .gmap-title i {
@@ -334,6 +344,7 @@
     .gmap-frame-wrap {
       width: 100%;
       height: 310px;
+      min-width: 0;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid #DCD0BE;
@@ -490,6 +501,69 @@
       color: var(--ink-muted);
       border-top: 1px solid var(--border-warm);
       background: rgba(255, 255, 255, 0.7);
+    }
+
+    @media (max-width: 480px) {
+      .main-container {
+        padding: 20px 10px 40px;
+        gap: 24px;
+      }
+
+      .area-section {
+        border-radius: 12px;
+      }
+
+      .section-header {
+        padding: 16px;
+      }
+
+      .section-header-left {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .section-title-box {
+        width: 100%;
+      }
+
+      .section-title-box h2,
+      .section-title-box p {
+        overflow-wrap: anywhere;
+      }
+
+      .section-title-box h2 {
+        font-size: 20px;
+      }
+
+      .section-title-box p {
+        font-size: 12px;
+      }
+
+      .section-body {
+        padding: 14px 12px 18px;
+        gap: 16px;
+      }
+
+      .maps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gmap-card {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .gmap-title {
+        font-size: 13px;
+      }
+
+      .map-tab-btn {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
     }
   </style>
   <link rel="stylesheet" href="site.css">

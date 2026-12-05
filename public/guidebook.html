@@ -115,6 +115,7 @@
       border-radius: 18px;
       max-width: 660px;
       width: 100%;
+      min-width: 0;
       padding: 24px 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
       border: 2px solid var(--gold);
@@ -122,9 +123,45 @@
       overflow-y: auto;
     }
 
+    .toc-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toc-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(17px, 5vw, 20px);
+      line-height: 1.45;
+      color: var(--ink-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .toc-close {
+      display: grid;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .toc-close:hover {
+      background: var(--terracotta-light);
+    }
+
     .toc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
       gap: 10px;
       margin-top: 14px;
     }
@@ -140,6 +177,8 @@
       align-items: center;
       gap: 10px;
       transition: all 0.15s;
+      width: 100%;
+      min-width: 0;
     }
 
     .toc-item:hover {
@@ -870,6 +909,25 @@
     }
 
     @media (max-width: 420px) {
+      .toc-modal {
+        padding: 12px;
+      }
+
+      .toc-box {
+        padding: 18px 14px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+      }
+
+      .toc-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc-item {
+        align-items: flex-start;
+        padding: 12px;
+      }
+
       .cover-top-bar {
         flex-direction: column;
       }
@@ -958,11 +1016,11 @@
   <!-- 日程ジャンプモーダル -->
   <div id="tocModal" class="toc-modal" onclick="if(event.target===this) toggleToc()">
     <div class="toc-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="margin:0; font-family:'Noto Serif JP',serif; font-size:20px; color:var(--ink-dark);">
+      <div class="toc-heading">
+        <h3 class="toc-title">
           <i class="fa-solid fa-compass" style="color:var(--terracotta);"></i> 2027年3月 イタリア家族旅行 目次
         </h3>
-        <button type="button" onclick="toggleToc()" style="border:none; background:none; font-size:24px; cursor:pointer; color:var(--ink-muted);">&times;</button>
+        <button type="button" class="toc-close" aria-label="目次を閉じる" onclick="toggleToc()">&times;</button>
       </div>
       <div class="toc-grid">
         <button class="toc-item" onclick="goSlide(0)"><span class="toc-badge">表紙</span> 旅のしおりトップ</button>
